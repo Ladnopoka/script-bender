@@ -27,8 +27,9 @@ Method by Jev (AI Leveling Guild), learned from Tim Danilov. Worked example: `ex
 
 ## Where things go
 One folder per video in the user's channel folder: `scripts/NN-short-slug/` (NN = next free number) holding
-`source-transcript.md`, `skeleton.md`, `script.md`, `fact-check.md`. If the folder is a git repo, add
-`source-transcript.md` to `.gitignore` before the first commit.
+`source-transcript.md` (plus `story-transcript.md` if the facts come from a second video), `skeleton.md`
+(skeleton, bend map, word-target table), `script.md`, `fact-check.md`. If the folder is a git repo, add
+`*-transcript.md` to `.gitignore` before the first commit.
 
 ## Steps
 
@@ -39,11 +40,20 @@ One folder per video in the user's channel folder: `scripts/NN-short-slug/` (NN 
      count, in the style they want to make, and (b) their idea or title.
    - Only an idea? Find 3 long-form source videos with the same *shape* (listicle, story, explainer,
      challenge...) that clearly outperformed their channel: search video titles in that style, check views vs
-     subs on `https://vidiq.com/youtube-stats/channel/@handle/` (handle in lowercase). Show links. **Wait.**
+     subs on `https://vidiq.com/youtube-stats/channel/@handle/` (handle in lowercase). Web search can't search
+     YouTube itself, so search phrases like `<topic> video "million views"` or titles in the source style, and
+     take handles from vidIQ results. vidIQ's `/videos/` page only lists a channel's latest ~48 uploads, so older
+     hits won't show there (use noembed for the title and say views are "not visible"). The source can come from
+     the member's own niche or from another market with the same shape; another market is the purer bend, because
+     the idea becomes new to that audience. Show 3 with links. **Wait.**
    - Only a source? Offer 5 ideas from their niche written in the source's title formula. **Wait.**
    - **Fit check:** the idea has to fill the skeleton truthfully. A "13 things" listicle needs 13 real things; a
      story needs a real person and a turn; a "the truth about X" needs a truth you can source. If it doesn't fit,
      say so and offer a reshaped title or a better-matched source.
+   - **Source is a first-person challenge or story, and the member hasn't lived one?** (The usual beginner case.)
+     Offer two honest routes: (a) tell a *real, documented* run or event from their niche in the third person
+     ("This player tried..."), using that video or article as the fact base and crediting it in the description,
+     or (b) go do the challenge first and come back. Never write a first-person story that didn't happen.
 
 2. **Get the script.** Confirm the video's title and channel with
    `https://noembed.com/embed?url=https://www.youtube.com/watch?v=<id>`, and views on the channel's vidIQ videos
@@ -73,7 +83,7 @@ One folder per video in the user's channel folder: `scripts/NN-short-slug/` (NN 
 
 4. **Bend map.** A table: beat → what the source does → what goes there in the new script. Same job, same device,
    new material from the user's idea. Keep the source's order and proportions; the order is the proven part.
-   Then ask the user in one message: any true personal stories for the story slots, anything to plug (product,
+   Append it to `skeleton.md`. Then ask the user in one message: any true personal stories for the story slots, anything to plug (product,
    newsletter, other video), and anything they want in or out. **Wait.** ("quick": skip the wait and leave slots.)
 
 5. **Collect the facts first.** Before writing, web-search what each beat needs: the numbers, names, dates,
@@ -81,8 +91,10 @@ One folder per video in the user's channel folder: `scripts/NN-short-slug/` (NN 
    script from inventing things to fill a beat.
 
 6. **Write the script, beat by beat.** Save as `script.md` with a heading per beat.
-   - **Length:** same as the source (its word count, within about 10%) unless the user asks otherwise. Give
-     each beat roughly the same share of words the source gave it.
+   - **Length:** same as the source (its word count, within about 10%) unless the user asks otherwise. Before
+     drafting, add a **word-target table** to `skeleton.md`: each beat's source words → your target (same share).
+     Drafts come out short, so write each beat to its target, then check the total with the first line of
+     `overlap_check.py` ("Your script: N words") and top up thin beats with substance, not padding.
    - **Hook:** pay off the title's promise in the first two sentences. No "hey guys", no "in today's video",
      no channel intro.
    - Match the source's point of view, pace and sentence rhythm. Plant and pay every open loop. Rehook where the
@@ -93,11 +105,15 @@ One folder per video in the user's channel folder: `scripts/NN-short-slug/` (NN 
 
 7. **Check it.**
    - **Copying:** `python <this skill folder>/scripts/overlap_check.py scripts/NN-slug/script.md scripts/NN-slug/source-transcript.md`.
-     Rewrite every flagged line until it says `RESULT: OK`.
+     Rewrite every flagged line until it says `RESULT: OK`. If the facts or story came from another video, fetch
+     its transcript too (`story-transcript.md`) and run the check against it as well: copying sneaks in from the
+     fact source, not just the skeleton.
    - **Facts:** every claim in the script is in `fact-check.md` with 2+ sources (official/primary sources beat
-     blogs; skip AI summary sites). Verdicts: ✅ confirmed, 🔧 fixed in the script, ⚠️ unconfirmed (cut it or
+     blogs; skip AI summary sites). Events that only exist in one video (a player's run) may rest on that one
+     primary source; mark them 📼 with the timestamp. Fandom wikis (`*.fandom.com`) often refuse web fetch (402);
+     many games have a `*.wiki.gg` mirror that loads. Verdicts: ✅ confirmed, 🔧 fixed in the script, ⚠️ unconfirmed (cut it or
      tell the user).
-   - **Skeleton:** a table of beats with source words vs new words. Every beat present, every loop closed, title
+   - **Skeleton:** in `skeleton.md`, a table of beats with source words vs target vs new words. Every beat present, every loop closed, title
      promise paid.
    - **AI tells:** remove em dashes, "delve", "tapestry", "testament", "ever-evolving", "game-changer", "it's not
      just X, it's Y", three-item lists in every paragraph, sentences that all have the same length, and any line

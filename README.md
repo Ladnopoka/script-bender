@@ -17,6 +17,9 @@ Open Claude Code (desktop app, Code tab) in your channel folder and say:
 
 (That folder is `C:\Users\<you>\.claude\skills\script-bender` on Windows, `~/.claude/skills/script-bender` on Mac. Claude knows where it is.)
 
+Install it there only, never inside your channel folder (it would end up as a repo inside your repo). Already
+cloned it into your channel folder by mistake? Ask Claude to move it to the skills folder.
+
 Start a new chat afterwards so Claude picks it up. Update later: *"Pull the latest script-bender skill."*
 
 ## Use it

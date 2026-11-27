@@ -1,0 +1,4 @@
+.env
+__pycache__/
+scripts/[0-9]*/
+source-transcript.md
